@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeStack — Senior AI-Accelerated Engineering & Automation</title>
+  <meta name="description" content="Fixed-price data automation, AI agent workflows, system integrations, and production web & mobile engineering delivered fast by senior engineers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-card: #0d131f;
+      --bg-card-hover: #111a2b;
+      --border: #1d283a;
+      --border-accent: rgba(45, 212, 191, 0.35);
+      --text: #eef2f6;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-2: #818cf8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(45, 212, 191, 0.09), transparent 60%),
+        radial-gradient(700px 450px at 90% 5%, rgba(129, 140, 248, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 18, 0.78);
+      border-bottom: 1px solid rgba(29, 40, 58, 0.6);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #070b12;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-outline {
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(45, 212, 191, 0.08);
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    h1 {
+      font-size: clamp(2.3rem, 4.2vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), #5eead4 60%, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    /* Pricing Preview Box (idevelop.tech inspired) */
+    .rate-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      max-width: 540px;
+    }
+    .rate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rate-price {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .rate-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      font-size: 0.92rem;
+    }
+    .rate-row span:first-child { color: #cbd5e1; }
+    .rate-row span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+    .rate-footnote {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Proof bar */
+    .proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .proof-chip {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* Inquiry Form Card */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .form-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .form-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #080d16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .btn-primary {
+      width: 100%;
+      cursor: pointer;
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(129, 140, 248, 0.18));
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+    .btn-primary:hover {
+      border-color: var(--accent);
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.26), rgba(129, 140, 248, 0.26));
+      transform: translateY(-1px);
+    }
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .form-status {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #99f6e4;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid rgba(29, 40, 58, 0.55); }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 42px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Cards Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+    .card-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .card-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      background: #080d16;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Process */
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn-outline) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">FS</span>
+        <span>ForgeStack Engineering</span>
+      </a>
+      <div class="nav-links">
+        <a href="#packages">Fixed Packages</a>
+        <a href="#models">Engagement Models</a>
+        <a href="#how">How We Ship</a>
+        <a href="#contact" class="btn-outline">Start a Build</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <div>
+        <div class="pill"><span class="pill-dot"></span>Senior AI-Accelerated Engineering Factory</div>
+        <h1>Ship Production Systems <span>With Quality and Speed</span></h1>
+        <p class="hero-sub">
+          12+ years of senior backend, mobile (iOS, Android, React Native), QA automation, and DevOps experience paired with custom coding-agent pipelines. Hand us a scoped build and we own it end-to-end.
+        </p>
+
+        <div class="rate-box">
+          <div class="rate-header">
+            <span class="rate-price">Fixed-Price Sprints &amp; B2B Retainers</span>
+            <span class="rate-tag">Typical delivery</span>
+          </div>
+          <div class="rate-row"><span>Data / API / ERP Integration</span><span>3 to 5 days · from $2,000</span></div>
+          <div class="rate-row"><span>Custom AI Agent Workflow or QA Suite</span><span>1 week · from $3,000</span></div>
+          <div class="rate-row"><span>UX-to-Production Web or Mobile MVP</span><span>2 weeks · from $5,000</span></div>
+          <div class="rate-row"><span>Internal AI Coding Factory Setup</span><span>1 to 2 weeks · from $3,500</span></div>
+          <div class="rate-footnote">
+            Clear scope and fixed price agreed up front before work starts. Clean B2B company invoicing, full code ownership, and automated tests included.
+          </div>
+        </div>
+
+        <div class="proof-strip">
+          <span class="proof-chip">Backend &amp; High-Reliability Infra</span>
+          <span class="proof-chip">iOS / Android / React Native</span>
+          <span class="proof-chip">Agentic E2E QA &amp; CI/CD</span>
+          <span class="proof-chip">EU &amp; US-East Overlap</span>
+        </div>
+      </div>
+
+      <div class="form-card" id="contact">
+        <h3>Scope a Project or Overflow Retainer</h3>
+        <p>Tell us what you need built or automated. We reply within 24 hours with a concrete plan and fixed quote.</p>
+        <form id="inquiryForm">
+          <label for="name">Name *</label>
+          <input id="name" name="name" type="text" required placeholder="Alex Morgan" />
+
+          <label for="email">Work Email *</label>
+          <input id="email" name="email" type="email" required placeholder="alex@company.com" />
+
+          <label for="interest">Interested In</label>
+          <select id="interest" name="interest">
+            <option value="Data / API / ERP Integration">Data / API / ERP Integration</option>
+            <option value="Custom AI Agent Workflow">Custom AI Agent Workflow</option>
+            <option value="Agentic Web & Mobile QA Automation">Agentic Web &amp; Mobile QA Automation</option>
+            <option value="UX-to-Production Web / Mobile Build">UX-to-Production Web / Mobile Build</option>
+            <option value="Internal AI Coding Factory Setup">Internal AI Coding Factory Setup</option>
+            <option value="Agency Overflow B2B Partner">Agency Overflow B2B Partner</option>
+          </select>
+
+          <label for="message">Project Details *</label>
+          <textarea id="message" name="message" required placeholder="Briefly describe what you want built, integrated, or automated..."></textarea>
+
+          <button type="submit" class="btn-primary">Send Request &rarr;</button>
+          <div class="form-note">Direct B2B invoicing · NDA &amp; white-label friendly · Zero bloat</div>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="section-head">
+        <h2>What Our Software Factory Delivers</h2>
+        <p>Built by parallel coding agents, architected and reviewed line-by-line by a 12-year Staff Engineer so you get agent speed with senior reliability.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-kicker">01 / AUTOMATION &amp; INTEGRATIONS</div>
+          <h3>API, ERP &amp; Data Pipelines</h3>
+          <p>Custom middleware connecting Shopify, NetSuite, Odoo, CRMs, 3PLs, EDI/CSV supplier feeds, and internal databases with proper retries, validation, and alerting.</p>
+          <div class="card-price">From $2,000 fixed</div>
+          <div class="tags">
+            <span class="tag">Python / TypeScript</span>
+            <span class="tag">Postgres / Redis</span>
+            <span class="tag">EDI / Webhooks</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">02 / AGENTIC WORKFLOWS &amp; QA</div>
+          <h3>Production AI Agents &amp; Test Suites</h3>
+          <p>Document/invoice parsing agents, internal ops automation, and self-healing web + mobile (iOS/Android) E2E testing pipelines wired straight into CI/CD.</p>
+          <div class="card-price">From $3,000 fixed</div>
+          <div class="tags">
+            <span class="tag">Claude / LLM Agents</span>
+            <span class="tag">iOS / Android Simulators</span>
+            <span class="tag">Playwright / CI</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">03 / PRODUCT &amp; MOBILE</div>
+          <h3>UX-to-Production Apps &amp; Factories</h3>
+          <p>Turn Figma specs into live React, Next.js, or React Native apps wired to real backends, or set up an internal AI coding factory so your team ships faster at lower cost.</p>
+          <div class="card-price">From $3,500 fixed</div>
+          <div class="tags">
+            <span class="tag">React / Next.js</span>
+            <span class="tag">React Native / Swift</span>
+            <span class="tag">DevOps / Cloud</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="section-head">
+        <h2>Flexible Engagement Models</h2>
+        <p>Simple B2B agreements built for founders, operators, and agencies who care about shipped outcomes over hours logged.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-kicker">SCOPED OUTCOME</div>
+          <h3>Fixed-Price Project Sprint</h3>
+          <p>Focused delivery toward a concrete production milestone with a fixed fee agreed up front. Ideal for integrations, MVPs, QA suites, and automation builds.</p>
+          <div class="tags">
+            <span class="tag">Fixed fee up front</span>
+            <span class="tag">Automated tests included</span>
+            <span class="tag">Full repo handover</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-kicker">ONGOING VELOCITY</div>
+          <h3>Weekly / Monthly B2B Retainer</h3>
+          <p>Dedicated senior capacity for ongoing product shipping, agency overflow builds, or continuous automation. Async-first with weekly Loom walkthroughs and live preview links.</p>
+          <div class="tags">
+            <span class="tag">Pause or cancel anytime</span>
+            <span class="tag">White-label friendly</span>
+            <span class="tag">1 sync call/week max</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-head">
+        <h2>How We Deliver Both Quality and Speed</h2>
+        <p>No junior handoffs, no endless discovery decks. Working code in week one.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">STEP 01</div>
+          <h3>15-Min Scope &amp; Fixed Quote</h3>
+          <p>Send us your problem, Figma, or messy integration spec. Within 24 hours you get a clear scope, architecture plan, and fixed price.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">STEP 02</div>
+          <h3>Agentic Build + Senior Review</h3>
+          <p>Our parallel coding agents build, run automated web/mobile tests, and verify edge cases while a 12-year Staff Engineer reviews every architectural decision and PR.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">STEP 03</div>
+          <h3>Shipped to Your Repo &amp; Infra</h3>
+          <p>Clean PRs, CI/CD, documentation, and a walkthrough video delivered straight to your GitHub and cloud infrastructure with zero lock-in.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div><strong>ForgeStack Engineering</strong> · Senior AI-Accelerated Engineering &amp; Automation</div>
+    <div>Direct inquiries: <a href="mailto:dharinshah95@gmail.com" style="color: var(--accent);">dharinshah95@gmail.com</a></div>
+  </footer>
+
+  <script>
+    const TARGET_EMAIL = "dharinshah95@gmail.com";
+    document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const interest = document.getElementById("interest").value;
+      const message = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent(`[Project Inquiry] ${interest} - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTrack: ${interest}\n\nDetails:\n${message}`);
+      const status = document.getElementById("formStatus");
+      status.style.display = "block";
+      status.textContent = "Opening your email client with your scoped inquiry ready to send. We reply within 24 hours.";
+      window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
